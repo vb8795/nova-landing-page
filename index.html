@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova - Modern Landing Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #172033;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        header {
+            border-bottom: 1px solid #eeeeee;
+            background: white;
+        }
+
+        nav {
+            max-width: 1100px;
+            height: 70px;
+            margin: auto;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #635bff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #596174;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #635bff;
+        }
+
+        .nav-btn {
+            background: #635bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+
+        /* HERO */
+
+        .hero {
+            max-width: 1100px;
+            min-height: 600px;
+            margin: auto;
+            padding: 80px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .hero-content {
+            max-width: 560px;
+        }
+
+        .tagline {
+            color: #635bff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #635bff;
+        }
+
+        .hero p {
+            color: #697386;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .primary-btn {
+            background: #635bff;
+            color: white;
+        }
+
+        .secondary-btn {
+            border: 1px solid #ddd;
+            color: #172033;
+        }
+
+        /* DASHBOARD CARD */
+
+        .dashboard {
+            width: 380px;
+            padding: 30px;
+            border-radius: 15px;
+            background: white;
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            color: #697386;
+            margin-bottom: 30px;
+        }
+
+        .live {
+            color: #22a06b;
+        }
+
+        .project {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .project p {
+            color: #635bff;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .progress-bar {
+            height: 9px;
+            background: #eeeeff;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 82%;
+            height: 100%;
+            background: #635bff;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .stats div {
+            text-align: center;
+        }
+
+        .stats strong {
+            display: block;
+            font-size: 22px;
+        }
+
+        .stats small {
+            color: #697386;
+        }
+
+        /* FEATURES */
+
+        .features {
+            background: #f8f9fc;
+            padding: 90px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: #635bff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin: 8px 0;
+        }
+
+        .section-title p {
+            color: #697386;
+        }
+
+        .feature-container {
+            max-width: 1050px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #eeeeee;
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #697386;
+            font-size: 14px;
+        }
+
+        /* CTA */
+
+        .cta {
+            max-width: 1050px;
+            margin: 80px auto;
+            padding: 50px 40px;
+
+            border-radius: 15px;
+            background: #172033;
+            color: white;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+        }
+
+        .cta p {
+            color: #b7bdca;
+            margin-top: 5px;
+        }
+
+        .cta a {
+            background: #635bff;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid #eeeeee;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            color: #697386;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero-content {
+                max-width: 650px;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .cta {
+                margin: 50px 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .dashboard {
+                width: 100%;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <nav>
+            <div class="logo">
+                Nova<span>.</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="nav-btn">
+                Get Started
+            </a>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tagline">
+                SMART • SIMPLE • POWERFUL
+            </div>
+
+            <h1>
+                Build your ideas
+                <span>faster.</span>
+            </h1>
+
+            <p>
+                Nova helps you organize your work, manage your projects,
+                and turn your ideas into reality with a simple workflow.
+            </p>
+
+            <div class="buttons">
+                <a href="#contact" class="primary-btn">
+                    Get Started
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- Dashboard -->
+
+        <div class="dashboard">
+
+            <div class="dashboard-header">
+                <span>Project Overview</span>
+                <span class="live">● Live</span>
+            </div>
+
+            <div class="project">
+                <h3>Website Project</h3>
+                <p>82% completed</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+
+            <div class="stats">
+
+                <div>
+                    <strong>24</strong>
+                    <small>Tasks</small>
+                </div>
+
+                <div>
+                    <strong>08</strong>
+                    <small>Members</small>
+                </div>
+
+                <div>
+                    <strong>12</strong>
+                    <small>Days Left</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features" id="features">
+
+        <div class="section-title">
+
+            <span>FEATURES</span>
+
+            <h2>Everything you need</h2>
+
+            <p>
+                Simple tools designed to make your everyday work easier.
+            </p>
+
+        </div>
+
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <div class="icon">⚡</div>
+
+                <h3>Fast Performance</h3>
+
+                <p>
+                    Work quickly with a lightweight and optimized
+                    experience designed for speed.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">📊</div>
+
+                <h3>Easy Analytics</h3>
+
+                <p>
+                    Track your progress and understand your project
+                    with simple visual insights.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">🔒</div>
+
+                <h3>Secure</h3>
+
+                <p>
+                    Your projects and information stay protected
+                    with secure and reliable systems.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="cta" id="contact">
+
+        <div>
+            <h2>
+                Ready to build something amazing?
+            </h2>
+
+            <p>
+                Start your journey today and bring your ideas to life.
+            </p>
+        </div>
+
+        <a href="#">
+            Get Started →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="logo">
+            Nova<span>.</span>
+        </div>
+
+        <p>
+            Build better. Work smarter.
+        </p>
+
+        <p>
+            © 2026 Nova. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
